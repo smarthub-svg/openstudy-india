@@ -18,10 +18,8 @@ class FlashcardsScreen extends ConsumerWidget {
       body: notes.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stackTrace) => Center(child: Text(l10n.loadError)),
-        data: (items) => _FlashcardStudy(
-          notes: items,
-          languageCode: languageCode,
-        ),
+        data: (items) =>
+            _FlashcardStudy(notes: items, languageCode: languageCode),
       ),
     );
   }
@@ -48,7 +46,8 @@ class _FlashcardStudyState extends State<_FlashcardStudy> {
       return Center(child: Text(l10n.earlyStage));
     }
     final note = widget.notes[_index];
-    final front = note.flashcardFront[widget.languageCode] ??
+    final front =
+        note.flashcardFront[widget.languageCode] ??
         note.flashcardFront['en'] ??
         '';
     final back = note.body[widget.languageCode] ?? note.body['en'] ?? '';

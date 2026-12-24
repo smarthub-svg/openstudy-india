@@ -77,8 +77,8 @@ class _HomeScreenState extends State<HomeScreen> {
               final columns = constraints.maxWidth > 720
                   ? 4
                   : constraints.maxWidth > 440
-                      ? 3
-                      : 2;
+                  ? 3
+                  : 2;
               return GridView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),

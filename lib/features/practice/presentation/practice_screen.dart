@@ -26,18 +26,17 @@ class _PracticeScreenState extends State<PracticeScreen> {
     final pack = jsonDecode(source) as Map<String, dynamic>;
     return (pack['questions'] as List<dynamic>)
         .map(
-          (question) => PracticeQuestion.fromJson(
-            question as Map<String, dynamic>,
-          ),
+          (question) =>
+              PracticeQuestion.fromJson(question as Map<String, dynamic>),
         )
         .toList(growable: false);
   }
 
   void _submit(AppLocalizations l10n) {
     if (_selectedOptionId == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.selectAnswer)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.selectAnswer)));
       return;
     }
     setState(() => _submitted = true);
@@ -108,9 +107,8 @@ class _PracticeScreenState extends State<PracticeScreen> {
                         borderRadius: BorderRadius.circular(20),
                         onTap: _submitted
                             ? null
-                            : () => setState(
-                                  () => _selectedOptionId = option.id,
-                                ),
+                            : () =>
+                                  setState(() => _selectedOptionId = option.id),
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,

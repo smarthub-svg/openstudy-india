@@ -33,9 +33,7 @@ class PracticeQuestion {
       prompt: Map<String, String>.from(json['prompt'] as Map<String, dynamic>),
       options: (json['options'] as List<dynamic>)
           .map(
-            (option) => PracticeOption.fromJson(
-              option as Map<String, dynamic>,
-            ),
+            (option) => PracticeOption.fromJson(option as Map<String, dynamic>),
           )
           .toList(growable: false),
       correctOptionIds: (json['correct_option_ids'] as List<dynamic>)
@@ -47,6 +45,7 @@ class PracticeQuestion {
     );
   }
 
-  bool isCorrect(String selectedOptionId) => correctOptionIds.length == 1 &&
+  bool isCorrect(String selectedOptionId) =>
+      correctOptionIds.length == 1 &&
       correctOptionIds.contains(selectedOptionId);
 }
