@@ -31,7 +31,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('हिन्दी'));
     await tester.pumpAndSettle();
-
+    await tester.tap(find.text('होम').first);
+    await tester.pumpAndSettle();
     expect(find.text('आपके अध्ययन स्थान में स्वागत है'), findsOneWidget);
   });
 }
