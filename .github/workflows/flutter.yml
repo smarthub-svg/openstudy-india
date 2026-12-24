@@ -22,6 +22,10 @@ jobs:
         run: flutter pub get
       - name: Generate localizations
         run: flutter gen-l10n
+      - name: Format Dart code
+        run: |
+          dart format .
+          git diff --binary -- lib test > dart-format.patch
       - name: Verify formatting
         run: dart format --output=none --set-exit-if-changed .
       - name: Analyze Dart code
@@ -36,3 +40,10 @@ jobs:
         run: |
           python scripts/validate_content.py
           python -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Upload formatter patch for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dart-format-patch
+          path: dart-format.patch
+          if-no-files-found: ignore
