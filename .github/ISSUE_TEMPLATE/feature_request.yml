@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest a focused improvement for learners or contributors.
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Learner problem
+      description: What problem should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed approach
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Offline, accessibility, privacy, or platform needs

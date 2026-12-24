@@ -1,0 +1,36 @@
+name: Educational content contribution
+description: Propose original or properly licensed learning content.
+title: "[Content]: "
+labels: [content]
+body:
+  - type: input
+    id: subject
+    attributes:
+      label: Subject and chapter
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Sources and reuse permission
+      description: Include checkable references and the content licence. Do not attach paid or copyrighted material.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Content type
+      options:
+        - Original practice question
+        - Study note
+        - Translation
+        - Verified previous-year question
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification details
+      description: For a PYQ, include official exam/year/date/shift evidence and reviewer details. Do not label generated questions as PYQs.
+    validations:
+      required: true

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/smarthub-svg/openstudy-india/blob/main/schemas/content-pack.schema.json",
+  "title": "OpenStudy India content pack",
+  "type": "object",
+  "required": ["schema_version", "pack_id", "title", "language_codes", "license", "questions"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "pack_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "title": {"$ref": "#/$defs/bilingual"},
+    "language_codes": {"type": "array", "items": {"enum": ["en", "hi"]}, "minItems": 1, "uniqueItems": true},
+    "license": {"type": "string", "minLength": 1},
+    "subjects": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "questions": {"type": "array", "items": {"$ref": "#/$defs/question"}}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "bilingual": {
+      "type": "object",
+      "required": ["en", "hi"],
+      "properties": {"en": {"type": "string", "minLength": 1}, "hi": {"type": "string", "minLength": 1}},
+      "additionalProperties": false
+    },
+    "question": {
+      "type": "object",
+      "required": ["id", "kind", "classification", "prompt", "options", "correct_option_ids", "explanation", "difficulty", "source", "license", "verification"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+        "kind": {"enum": ["single_choice"]},
+        "classification": {"enum": ["practice", "pyq"]},
+        "prompt": {"$ref": "#/$defs/bilingual"},
+        "options": {"type": "array", "minItems": 2, "items": {"type": "object", "required": ["id", "text"], "properties": {"id": {"type": "string"}, "text": {"$ref": "#/$defs/bilingual"}}, "additionalProperties": false}},
+        "correct_option_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}, "uniqueItems": true},
+        "explanation": {"$ref": "#/$defs/bilingual"},
+        "difficulty": {"enum": ["easy", "medium", "hard"]},
+        "source": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "license": {"type": "string", "minLength": 1},
+        "verification": {"type": "object", "required": ["status"], "properties": {"status": {"enum": ["unverified", "verified"]}, "exam": {"type": "string"}, "year": {"type": "integer"}, "date": {"type": "string"}, "shift": {"type": "string"}, "reviewer": {"type": "string"}}, "additionalProperties": false}
+      },
+      "additionalProperties": false
+    }
+  }
+}

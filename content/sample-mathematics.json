@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "pack_id": "sample-mathematics",
+  "title": {
+    "en": "Foundations of Mathematics",
+    "hi": "गणित की बुनियाद"
+  },
+  "language_codes": ["en", "hi"],
+  "license": "CC-BY-4.0",
+  "subjects": ["mathematics"],
+  "questions": [
+    {
+      "id": "fraction-sum-001",
+      "kind": "single_choice",
+      "classification": "practice",
+      "prompt": {
+        "en": "What is 3/4 + 1/8?",
+        "hi": "3/4 + 1/8 का मान क्या है?"
+      },
+      "options": [
+        {"id": "a", "text": {"en": "5/8", "hi": "5/8"}},
+        {"id": "b", "text": {"en": "7/8", "hi": "7/8"}},
+        {"id": "c", "text": {"en": "1", "hi": "1"}},
+        {"id": "d", "text": {"en": "9/8", "hi": "9/8"}}
+      ],
+      "correct_option_ids": ["b"],
+      "explanation": {
+        "en": "Write 3/4 as 6/8. Then 6/8 + 1/8 = 7/8.",
+        "hi": "3/4 को 6/8 लिखें। फिर 6/8 + 1/8 = 7/8।"
+      },
+      "difficulty": "easy",
+      "source": ["Original practice question written for OpenStudy India."],
+      "license": "CC-BY-4.0",
+      "verification": {"status": "unverified"}
+    },
+    {
+      "id": "linear-equation-001",
+      "kind": "single_choice",
+      "classification": "practice",
+      "prompt": {
+        "en": "If x + 7 = 15, what is x?",
+        "hi": "यदि x + 7 = 15, तो x का मान क्या है?"
+      },
+      "options": [
+        {"id": "a", "text": {"en": "6", "hi": "6"}},
+        {"id": "b", "text": {"en": "7", "hi": "7"}},
+        {"id": "c", "text": {"en": "8", "hi": "8"}},
+        {"id": "d", "text": {"en": "9", "hi": "9"}}
+      ],
+      "correct_option_ids": ["c"],
+      "explanation": {
+        "en": "Subtract 7 from both sides: x = 15 - 7 = 8.",
+        "hi": "दोनों पक्षों से 7 घटाएँ: x = 15 - 7 = 8।"
+      },
+      "difficulty": "easy",
+      "source": ["Original practice question written for OpenStudy India."],
+      "license": "CC-BY-4.0",
+      "verification": {"status": "unverified"}
+    },
+    {
+      "id": "square-perimeter-001",
+      "kind": "single_choice",
+      "classification": "practice",
+      "prompt": {
+        "en": "A square has side length 5 cm. What is its perimeter?",
+        "hi": "एक वर्ग की भुजा 5 सेमी है। उसका परिमाप कितना है?"
+      },
+      "options": [
+        {"id": "a", "text": {"en": "10 cm", "hi": "10 सेमी"}},
+        {"id": "b", "text": {"en": "15 cm", "hi": "15 सेमी"}},
+        {"id": "c", "text": {"en": "20 cm", "hi": "20 सेमी"}},
+        {"id": "d", "text": {"en": "25 cm", "hi": "25 सेमी"}}
+      ],
+      "correct_option_ids": ["c"],
+      "explanation": {
+        "en": "A square has four equal sides, so perimeter = 4 × 5 cm = 20 cm.",
+        "hi": "वर्ग की चारों भुजाएँ बराबर होती हैं, इसलिए परिमाप = 4 × 5 सेमी = 20 सेमी।"
+      },
+      "difficulty": "easy",
+      "source": ["Original practice question written for OpenStudy India."],
+      "license": "CC-BY-4.0",
+      "verification": {"status": "unverified"}
+    }
+  ]
+}
