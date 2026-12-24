@@ -2,9 +2,12 @@
 
 **Free Education. Open Knowledge. Equal Opportunity.**
 
+[![Flutter checks](https://github.com/smarthub-svg/openstudy-india/actions/workflows/flutter.yml/badge.svg)](https://github.com/smarthub-svg/openstudy-india/actions/workflows/flutter.yml)
+[![Content validation](https://github.com/smarthub-svg/openstudy-india/actions/workflows/content-validation.yml/badge.svg)](https://github.com/smarthub-svg/openstudy-india/actions/workflows/content-validation.yml)
+
 OpenStudy India is a planned bilingual, offline-first learning platform for students preparing for SSC, RRB, HSSC, UPSC, banking, police, state PSC and other competitive examinations.
 
-The repository is at the foundation stage. Feature descriptions below are goals; they do not imply that the application is already implemented. Work is tracked in [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) and [ROADMAP.md](ROADMAP.md).
+The repository is at an early foundation stage. A bilingual Flutter shell, local starter notes, and a small original MCQ practice flow are now in source. The database, persistent progress, spaced-repetition scheduling, and the other planned features are not implemented yet. Work is tracked in [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) and [ROADMAP.md](ROADMAP.md).
 
 ## Mission
 
@@ -43,9 +46,13 @@ test/               Dart unit and widget tests (introduced with app code)
 integration_test/   End-to-end application tests (introduced with app code)
 ```
 
+## Getting started
+
+Install the current Flutter stable SDK and Android toolchain, then follow [docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md). The source tree includes the app shell, but a generated Android platform scaffold and dependency lockfile are still pending. A debug APK is not available yet.
+
 ## Current status
 
-This repository currently contains project documentation and the first content-validation foundation. The Flutter application, database, and learning modules are not yet implemented. See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) for completed work, blockers, and the next tasks.
+The current app has English/Hindi navigation, light/dark/system themes, adjustable text size, 18 subject categories, three original bilingual revision notes, three original bilingual practice questions, and a small flashcard review screen. Preferences and study state currently live only for the running session. The features listed above that are not described here remain planned. See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) for verification results and next tasks.
 
 ## Contributing
 

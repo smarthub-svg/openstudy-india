@@ -46,7 +46,7 @@ class ValidateContentTests(unittest.TestCase):
             for filename in ("one.json", "two.json"):
                 (root / filename).write_text(json.dumps(make_pack()), encoding="utf-8")
             errors = validate_content(root)
-        self.assertTrue(any("duplicate question ID" in error for error in errors))
+        self.assertTrue(any("duplicate content ID" in error for error in errors))
 
     def test_pyq_without_verified_source_metadata_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

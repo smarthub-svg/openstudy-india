@@ -14,6 +14,9 @@ Last updated: 2026-12-24
 - [x] Add JSON content schema, sample original practice questions, and a local validator with unit tests.
 - [x] Add GitHub issue/PR templates, Dependabot configuration, and content validation workflow.
 - [x] Add Flutter dependency manifest and analyzer configuration.
+- [x] Add the first bilingual Material 3 app shell with five destinations.
+- [x] Add original offline notes, a small MCQ flow, subject browsing, and a starter flashcard screen.
+- [x] Add initial Dart unit/widget tests and Flutter CI workflow.
 
 ### Current limitations
 
@@ -25,7 +28,7 @@ Last updated: 2026-12-24
 ## Phase tracker
 
 - [x] Phase 1: repository setup, architecture, dependencies, and documentation
-- [ ] Phase 2: application shell, navigation, themes, and localization
+- [ ] Phase 2: application shell, navigation, themes, and localization (source added; SDK verification pending)
 - [ ] Phase 3: SQLite database and content management
 - [ ] Phase 4: study notes and MCQ practice
 - [ ] Phase 5: mock tests and flashcards
@@ -46,3 +49,6 @@ Last updated: 2026-12-24
 
 - Not run: Flutter/Dart tools are unavailable in this environment.
 - Python content validation and validator tests: not run locally because Python is unavailable; CI is configured to run both.
+- Flutter formatting, analysis, and tests: not run locally because Flutter/Dart are unavailable; CI is configured to run them.
+- JSON syntax and ARB key parity: passed with Node.js.
+- Content sample structure and correct-option references: passed a local PowerShell check; the Python validator itself remains unrun.

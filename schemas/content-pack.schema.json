@@ -11,6 +11,7 @@
     "language_codes": {"type": "array", "items": {"enum": ["en", "hi"]}, "minItems": 1, "uniqueItems": true},
     "license": {"type": "string", "minLength": 1},
     "subjects": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "notes": {"type": "array", "items": {"$ref": "#/$defs/note"}},
     "questions": {"type": "array", "items": {"$ref": "#/$defs/question"}}
   },
   "additionalProperties": false,
@@ -19,6 +20,19 @@
       "type": "object",
       "required": ["en", "hi"],
       "properties": {"en": {"type": "string", "minLength": 1}, "hi": {"type": "string", "minLength": 1}},
+      "additionalProperties": false
+    },
+    "note": {
+      "type": "object",
+      "required": ["id", "title", "body", "flashcard_front", "source", "license"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+        "title": {"$ref": "#/$defs/bilingual"},
+        "body": {"$ref": "#/$defs/bilingual"},
+        "flashcard_front": {"$ref": "#/$defs/bilingual"},
+        "source": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "license": {"type": "string", "minLength": 1}
+      },
       "additionalProperties": false
     },
     "question": {

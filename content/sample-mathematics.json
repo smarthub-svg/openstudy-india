@@ -8,6 +8,59 @@
   "language_codes": ["en", "hi"],
   "license": "CC-BY-4.0",
   "subjects": ["mathematics"],
+  "notes": [
+    {
+      "id": "fraction-addition-basics",
+      "title": {
+        "en": "Adding fractions with different denominators",
+        "hi": "अलग हर वाले भिन्नों का जोड़"
+      },
+      "body": {
+        "en": "Use a common denominator. For example, 3/4 + 1/8 = 6/8 + 1/8 = 7/8.",
+        "hi": "समान हर बनाइए। उदाहरण: 3/4 + 1/8 = 6/8 + 1/8 = 7/8।"
+      },
+      "flashcard_front": {
+        "en": "How do you add fractions with different denominators?",
+        "hi": "अलग हर वाले भिन्नों को कैसे जोड़ते हैं?"
+      },
+      "source": ["Original OpenStudy India learning note."],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "one-step-equation",
+      "title": {
+        "en": "Solving a one-step equation",
+        "hi": "एक चरण वाले समीकरण को हल करना"
+      },
+      "body": {
+        "en": "Keep both sides balanced. If x + 7 = 15, subtract 7 from both sides to get x = 8.",
+        "hi": "दोनों पक्षों का संतुलन बनाए रखें। यदि x + 7 = 15, तो दोनों पक्षों से 7 घटाने पर x = 8 मिलता है।"
+      },
+      "flashcard_front": {
+        "en": "How do you solve x + 7 = 15?",
+        "hi": "x + 7 = 15 को कैसे हल करेंगे?"
+      },
+      "source": ["Original OpenStudy India learning note."],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "square-perimeter",
+      "title": {
+        "en": "Perimeter of a square",
+        "hi": "वर्ग का परिमाप"
+      },
+      "body": {
+        "en": "A square has four equal sides. Its perimeter is 4 × side length.",
+        "hi": "वर्ग की चारों भुजाएँ बराबर होती हैं। उसका परिमाप = 4 × भुजा की लंबाई।"
+      },
+      "flashcard_front": {
+        "en": "What is the perimeter rule for a square?",
+        "hi": "वर्ग का परिमाप निकालने का नियम क्या है?"
+      },
+      "source": ["Original OpenStudy India learning note."],
+      "license": "CC-BY-4.0"
+    }
+  ],
   "questions": [
     {
       "id": "fraction-sum-001",

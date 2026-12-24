@@ -107,6 +107,24 @@ def validate_question(question: Any, pack_languages: list[str], location: str) -
     return errors
 
 
+def validate_note(note: Any, location: str) -> list[str]:
+    if not isinstance(note, dict):
+        return [f"{location}: expected an object"]
+    errors: list[str] = []
+    note_id = note.get("id")
+    if not isinstance(note_id, str) or not ID_PATTERN.fullmatch(note_id):
+        errors.append(f"{location}.id: expected lowercase kebab-case ID")
+    for field in ("title", "body", "flashcard_front"):
+        errors.extend(_validate_bilingual(note.get(field), f"{location}.{field}"))
+    if not isinstance(note.get("source"), list) or not note["source"] or any(
+        not _is_nonempty_text(source) for source in note["source"]
+    ):
+        errors.append(f"{location}.source: expected one or more non-empty references")
+    if not _is_nonempty_text(note.get("license")):
+        errors.append(f"{location}.license: expected reuse terms")
+    return errors
+
+
 def validate_pack(path: Path) -> tuple[list[str], list[str]]:
     """Return validation errors and question IDs for one JSON pack."""
     try:
@@ -147,7 +165,20 @@ def validate_pack(path: Path) -> tuple[list[str], list[str]]:
                 ids.append(question["id"])
         if len(ids) != len(set(ids)):
             errors.append(f"{path}: question IDs must be unique within a pack")
-    return errors, ids
+    notes = data.get("notes", [])
+    note_ids: list[str] = []
+    if not isinstance(notes, list):
+        errors.append(f"{path}: notes must be an array when present")
+    else:
+        for index, note in enumerate(notes):
+            errors.extend(validate_note(note, f"{path}.notes[{index}]"))
+            if isinstance(note, dict) and isinstance(note.get("id"), str):
+                note_ids.append(note["id"])
+        if len(note_ids) != len(set(note_ids)):
+            errors.append(f"{path}: note IDs must be unique within a pack")
+    if len(ids + note_ids) != len(set(ids + note_ids)):
+        errors.append(f"{path}: content IDs must be unique across questions and notes")
+    return errors, ids + note_ids
 
 
 def validate_content(root: Path) -> list[str]:
@@ -162,7 +193,7 @@ def validate_content(root: Path) -> list[str]:
         for question_id in question_ids:
             if question_id in seen:
                 errors.append(
-                    f"{path}: duplicate question ID {question_id!r}; first used in {seen[question_id]}"
+                    f"{path}: duplicate content ID {question_id!r}; first used in {seen[question_id]}"
                 )
             else:
                 seen[question_id] = path
